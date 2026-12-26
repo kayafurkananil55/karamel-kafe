@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karamel Kafe - Panelim</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header class="site-header">
+        <div class="container">
+            <div class="site-marka mb-2 d-flex justify-content-between align-items-center">
+                <a class="fw-bold" href="index.html"><img src="images/logo.png" alt="Logo" width="48" height="48"> Karamel Kafe</a>
+                <div class="d-flex gap-2">
+                    <a href="https://wa.me/905305905255?text=Merhabalar,%20menü%20iletir%20misiniz?" target="_blank"><img src="images/whatsapp.png" alt="WhatsApp" width="34" height="34"></a>
+                    <a href="https://www.instagram.com/kayafurkananil" target="_blank"><img src="images/instagram.png" alt="Instagram" width="34" height="34"></a>
+                </div>
+            </div>
+            <nav class="ust-menu pt-2 d-flex justify-content-between align-items-center flex-wrap">
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <a class="menu-link" href="index.html">Ana Sayfa</a>
+                    <a class="menu-link" href="menu.html">Menü</a>
+                    <a class="menu-link" href="hakkimizda.html">Hakkımızda</a>
+                    <a class="menu-link" href="iletisim.html">İletişim</a>
+                </div>
+                <div class="d-flex align-items-center flex-wrap gap-2" id="navbar-kullanici-alani">
+                    <a class="menu-link" href="kayit.html">Kayıt Ol</a>
+                    <a class="menu-link" href="giris.html">Giriş Yap</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main id="panel-alani">
+        <section class="sayfa-baslik">
+            <div class="container">
+                <h1 class="fw-bold">Panelim</h1>
+                <p class="mb-0">Hesap bilgileriniz ve kafe yönetimi</p>
+            </div>
+        </section>
+        <div class="container">
+            <div id="panel-giris-uyari" class="alert alert-warning text-center p-4 d-none">
+                <h2 class="h4 fw-bold">Oturum Bulunamadı</h2>
+                <p>Bu sayfayı görüntülemek için lütfen önce giriş yapınız.</p>
+                <a href="giris.html" class="btn btn-karamel">Giriş Yap</a>
+            </div>
+            <div id="panel-icerik" class="d-none">
+                <section class="card kafe-kart p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                        <div>
+                            <h2 class="h4 fw-bold mb-1">Hoş geldiniz, <span id="panel-kullanici-ad"></span></h2>
+                            <p class="text-muted mb-0">E-posta: <span id="panel-kullanici-eposta"></span></p>
+                        </div>
+                        <button class="btn btn-outline-danger btn-sm" onclick="cikisYap()">Çıkış Yap</button>
+                    </div>
+                </section>
+                <div id="panel-mesaj"></div>
+                <div id="uye-ozel-bolumu" class="d-none">
+                    <aside class="mb-4">
+                        <div class="card kafe-kart avantaj-karti p-4">
+                            <h3 class="bolum-baslik">Üyelere Özel Avantajlar</h3>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="avantaj-kutu h-100">
+                                        <h4 class="h6 fw-bold mb-1">%20 İndirim Kupon Kodu</h4>
+                                        <p class="text-muted small mb-2">Kasada sipariş verirken bu kodu görevliye göstermeniz yeterlidir.</p>
+                                        <div class="kupon-kod d-inline-block fw-bold">KARAMEL20</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="avantaj-kutu h-100">
+                                        <h4 class="h6 fw-bold mb-1">Kafe İçi Ücretsiz Wi-Fi Şifresi</h4>
+                                        <p class="text-muted small mb-2">Ağ Adı: KaramelKafe_Misafir</p>
+                                        <div class="kupon-kod d-inline-block fw-bold">Karamel2026</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <section class="card kafe-kart p-4 h-100">
+                                <h3 class="bolum-baslik">Profil Bilgilerim</h3>
+                                <table class="kafe-tablo">
+                                    <tbody>
+                                        <tr><th>Ad Soyad</th><td id="profil-ad-soyad"></td></tr>
+                                        <tr><th>E-posta</th><td id="profil-eposta"></td></tr>
+                                        <tr><th>Doğum Tarihi</th><td id="profil-dogum"></td></tr>
+                                        <tr><th>Cinsiyet</th><td id="profil-cinsiyet"></td></tr>
+                                        <tr><th>Bildirim Tercihleri</th><td id="profil-bildirim"></td></tr>
+                                        <tr><th>Kayıt Tarihi</th><td id="profil-kayit-tarihi"></td></tr>
+                                    </tbody>
+                                </table>
+                            </section>
+                        </div>
+                        <div class="col-lg-6">
+                            <section class="card kafe-kart p-4 mb-4">
+                                <h3 class="bolum-baslik">Şifre Güncelleme</h3>
+                                <form id="uye-sifre-form" onsubmit="sifreGuncelle(event)">
+                                    <div class="mb-3">
+                                        <label for="yeni-sifre" class="form-label">Yeni Şifre</label>
+                                        <input type="password" class="form-control" id="yeni-sifre" placeholder="En az 4 karakter" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="yeni-sifre-tekrar" class="form-label">Yeni Şifre Tekrar</label>
+                                        <input type="password" class="form-control" id="yeni-sifre-tekrar" placeholder="Yeni şifrenizi tekrar girin" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-karamel">Şifremi Güncelle</button>
+                                </form>
+                            </section>
+                            <section class="card kafe-kart p-4">
+                                <h3 class="bolum-baslik">Hesap İşlemleri</h3>
+                                <p class="text-muted small mb-3">
+                                    Hesabınızı sildiğinizde tüm üyelik bilgileriniz kalıcı olarak kaldırılır ve oturumunuz kapatılır.
+                                </p>
+                                <button type="button" class="btn btn-danger" onclick="hesabimiSil()">Hesabımı Sil</button>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+                <div id="admin-yonetim-bolumu" class="d-none">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="ozet-kart text-center">
+                                <div class="ozet-sayi fw-bold" id="ozet-uye-sayi">0</div>
+                                <div class="text-muted">Kayıtlı Üye</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="ozet-kart text-center">
+                                <div class="ozet-sayi fw-bold" id="ozet-menu-sayi">0</div>
+                                <div class="text-muted">Menü Ürünü</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="ozet-kart text-center">
+                                <div class="ozet-sayi fw-bold" id="ozet-duyuru-sayi">0</div>
+                                <div class="text-muted">Güncel Duyuru</div>
+                            </div>
+                        </div>
+                    </div>
+                    <section class="card kafe-kart p-4 mb-4">
+                        <h3 class="bolum-baslik">Üye Yönetimi</h3>
+                        <div class="table-responsive">
+                            <table class="kafe-tablo">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Ad Soyad</th>
+                                        <th>E-posta</th>
+                                        <th>Doğum Tarihi</th>
+                                        <th>Cinsiyet</th>
+                                        <th>Bildirimler</th>
+                                        <th>Durum</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="panel-uye-tablo"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="card kafe-kart p-4 mb-4">
+                        <h3 class="bolum-baslik">Menü Yönetimi</h3>
+                        <form id="panel-menu-form" class="row g-3 mb-4" onsubmit="menuKaydet(event)">
+                            <input type="hidden" id="menu-id">
+                            <div class="col-md-4">
+                                <label for="menu-urun-adi" class="form-label">Ürün Adı</label>
+                                <input type="text" class="form-control" id="menu-urun-adi" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="menu-kategori" class="form-label">Kategori</label>
+                                <select class="form-select" id="menu-kategori" required>
+                                    <option value="Sıcak Kahveler">Sıcak Kahveler</option>
+                                    <option value="Soğuk Kahveler">Soğuk Kahveler</option>
+                                    <option value="Tatlılar">Tatlılar</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="menu-aciklama" class="form-label">Açıklama</label>
+                                <input type="text" class="form-control" id="menu-aciklama" placeholder="Kısa ürün açıklaması">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="menu-fiyat-kucuk" class="form-label">Küçük Boy veya Porsiyon (TL)</label>
+                                <input type="number" step="0.5" min="1" class="form-control" id="menu-fiyat-kucuk" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="menu-fiyat-orta" class="form-label">Orta Boy veya Porsiyon (TL)</label>
+                                <input type="number" step="0.5" min="1" class="form-control" id="menu-fiyat-orta" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="menu-fiyat-buyuk" class="form-label">Büyük Boy veya Porsiyon (TL)</label>
+                                <input type="number" step="0.5" min="1" class="form-control" id="menu-fiyat-buyuk" required>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-karamel" id="menu-kaydet-btn">Yeni Ürün Ekle</button>
+                                <button type="button" class="btn btn-secondary d-none" id="menu-iptal-btn" onclick="menuFormTemizle()">İptal</button>
+                            </div>
+                        </form>
+                        <div class="table-responsive">
+                            <table class="kafe-tablo">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Ürün Adı</th>
+                                        <th>Kategori</th>
+                                        <th>Küçük</th>
+                                        <th>Orta</th>
+                                        <th>Büyük</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="panel-menu-tablo"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="card kafe-kart p-4 mb-4">
+                        <h3 class="bolum-baslik">Duyuru Yönetimi</h3>
+                        <form id="panel-duyuru-form" class="row g-3 mb-4" onsubmit="duyuruEkle(event)">
+                            <div class="col-md-8">
+                                <label for="duyuru-baslik" class="form-label">Duyuru Başlığı</label>
+                                <input type="text" class="form-control" id="duyuru-baslik" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="duyuru-tarih" class="form-label">Tarih</label>
+                                <input type="date" class="form-control" id="duyuru-tarih">
+                            </div>
+                            <div class="col-12">
+                                <label for="duyuru-icerik" class="form-label">Duyuru İçeriği</label>
+                                <textarea class="form-control" id="duyuru-icerik" rows="2" required></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-karamel">Yeni Duyuru Ekle</button>
+                            </div>
+                        </form>
+                        <div class="table-responsive">
+                            <table class="kafe-tablo">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Başlık</th>
+                                        <th>Tarih</th>
+                                        <th>İçerik</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="panel-duyuru-tablo"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="site-footer text-center">
+        <div class="container">
+            <p class="mb-0">Karamel Kafe 2026 - Web Tasarımı ve Programlama Final Projesi</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
