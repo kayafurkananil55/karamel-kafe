@@ -1,0 +1,240 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f4ee;
+    color: #4a3222;
+}
+main {
+    flex: 1;
+}
+a {
+    color: #b87a3d;
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+a:hover {
+    color: #4a3222;
+    text-decoration: underline;
+}
+.site-header a:hover,
+.kategori-link-kart:hover {
+    text-decoration: none;
+}
+.site-header,
+.hero-bolumu,
+.sayfa-baslik,
+.kafe-tablo thead,
+.kupon-kod,
+.site-footer {
+    background-color: #4a3222;
+    color: #ffffff;
+}
+.kafe-kart,
+.iletisim-kutusu,
+.duyuru-kutusu,
+.form-kutu,
+.ozet-kart {
+    background-color: #ffffff;
+    border: 1px solid #e4d8c8;
+    border-radius: 10px;
+}
+.site-header {
+    border-bottom: 4px solid #b87a3d;
+    padding: 14px 0;
+}
+.site-marka a {
+    color: #ffffff;
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+.site-marka a:hover {
+    color: #f8f4ee;
+}
+.ust-menu {
+    border-top: 1px solid rgba(248, 244, 238, 0.2);
+    gap: 12px;
+}
+.menu-link,
+.menu-link-buton {
+    color: #f8f4ee;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+.menu-link-buton {
+    border: 1px solid;
+}
+.btn-karamel-outline,
+.kategori-link-kart {
+    border: 2px solid #b87a3d;
+    background-color: #ffffff;
+    color: #4a3222;
+    font-weight: 500;
+}
+.menu-link:hover,
+.menu-link.active,
+.menu-link-buton,
+.btn-karamel,
+.btn-karamel-outline:hover,
+.kategori-link-kart:hover {
+    background-color: #b87a3d;
+    border-color: #b87a3d;
+    color: #ffffff;
+    font-weight: 500;
+}
+.menu-link-buton:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+}
+.btn-karamel:hover {
+    background-color: #4a3222;
+    border-color: #4a3222;
+    color: #ffffff;
+}
+.kategori-link-kart {
+    border-radius: 8px;
+    padding: 14px 18px;
+}
+.hero-bolumu {
+    background-image: linear-gradient(rgba(74, 50, 34, 0.78), rgba(74, 50, 34, 0.84)), url('../images/espresso.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 95px 0;
+}
+.sayfa-baslik {
+    padding: 36px 0;
+    margin-bottom: 32px;
+}
+.sayfa-baslik h1 {
+    margin-bottom: 6px;
+}
+.bolum-baslik {
+    color: #4a3222;
+    font-weight: 700;
+    padding-bottom: 8px;
+    margin-bottom: 22px;
+    border-bottom: 3px solid #b87a3d;
+    display: inline-block;
+}
+.kafe-kart {
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kafe-kart:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(74, 50, 34, 0.12);
+}
+.iletisim-kutusu,
+.avantaj-karti {
+    border-left: 5px solid #b87a3d;
+}
+.iletisim-kutusu {
+    padding: 26px;
+}
+.kahve-figure figcaption {
+    padding: 10px 16px 0 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #7d6352;
+}
+.kahve-figure img {
+    height: 200px;
+    object-fit: cover;
+}
+.hikaye-metni {
+    color: #4a3222;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+.kategori-rozet {
+    background-color: #f8f4ee;
+    color: #4a3222;
+    border: 1px solid #d9c7b2;
+    font-size: 0.8rem;
+}
+.duyuru-kutusu {
+    height: 260px;
+    overflow: auto;
+    padding: 18px;
+}
+.duyuru-kart {
+    background-color: #f8f4ee;
+    border-left: 4px solid #b87a3d;
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+}
+.duyuru-kart:last-child {
+    margin-bottom: 0;
+}
+.duyuru-tarih {
+    font-size: 0.85rem;
+    color: #7d6352;
+}
+.form-kutu {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 30px;
+    box-shadow: 0 4px 14px rgba(74, 50, 34, 0.08);
+}
+input:focus,
+.form-control:focus,
+.form-select:focus {
+    outline: none;
+    border-color: #b87a3d;
+    background-color: #fffdf9;
+    box-shadow: 0 0 0 0.2rem rgba(184, 122, 61, 0.25);
+}
+.kafe-tablo {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e4d8c8;
+}
+.kafe-tablo th,
+.kafe-tablo td {
+    padding: 12px 14px;
+    border: 1px solid #e4d8c8;
+    vertical-align: middle;
+}
+.kafe-tablo tbody tr:nth-child(even) {
+    background-color: #f8f4ee;
+}
+.kafe-tablo tbody tr:hover {
+    background-color: #efe4d6;
+}
+.ozet-kart {
+    padding: 20px;
+}
+.ozet-sayi {
+    font-size: 2rem;
+    color: #b87a3d;
+}
+.avantaj-kutu {
+    background-color: #f8f4ee;
+    border: 1px solid #e4d8c8;
+    border-radius: 8px;
+    padding: 18px;
+}
+.kupon-kod {
+    letter-spacing: 1px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 1.05rem;
+}
+.durum-aktif,
+.durum-pasif {
+    background-color: #2e7d32;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+.durum-pasif {
+    background-color: #8c6d5a;
+}
+.site-footer {
+    color: #f8f4ee;
+    padding: 20px 0;
+    margin-top: 48px;
+    border-top: 4px solid #b87a3d;
+    font-size: 0.95rem;
+}
